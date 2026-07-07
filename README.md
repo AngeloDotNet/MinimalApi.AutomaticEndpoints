@@ -22,7 +22,6 @@ L’obiettivo è mostrare come costruire una base riutilizzabile per esporre ope
 - **PATCH**
 - **DELETE**
 - Repository generico
-- Mapping con AutoMapper
 - Validazione automatica con FluentValidation
 - Endpoint filter per validazione
 - EF Core con SQL Server
@@ -37,7 +36,6 @@ L’obiettivo è mostrare come costruire una base riutilizzabile per esporre ope
 - **API**: ASP.NET Core Minimal API
 - **Persistenza**: Entity Framework Core 10
 - **Database**: SQL Server
-- **Mapping**: AutoMapper
 - **Validazione**: FluentValidation
 - **Documentazione API**: Swagger / Swashbuckle
 
