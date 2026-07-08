@@ -2,8 +2,7 @@
 
 namespace CrudMinimalApiSample.Application.Filters;
 
-public class ValidationFilter<TRequest> : IEndpointFilter
-    where TRequest : class
+public class ValidationFilter<TRequest> : IEndpointFilter where TRequest : class
 {
     public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
     {
