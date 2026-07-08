@@ -72,10 +72,10 @@ public class Program
         //	applyPatch: ProductMapping.ApplyPatch
         //);
 
-        app.MapCrud<Product, Guid, ProductDto, ProductCreateDto, ProductUpdateDto, ProductPatchDto>(routePrefix: "/api/products",
+        app.MapCrud<Product, Guid, ProductDto, ProductCreateDto, ProductUpdateDto, ProductPatchDto>(routePrefix: "/api/products", tags: "Products Endpoints",
         //validationGroupName: "Products", idSelector: p => p.Id,
         //toReadDto: entity => app.Services.GetRequiredService<AutoMapper.IMapper>().Map<ProductDto>(entity),
-        toReadDto: ProductMapping.ToDto,
+    toReadDto: ProductMapping.ToDto,
         //toEntityFromCreate: dto => app.Services.GetRequiredService<AutoMapper.IMapper>().Map<Product>(dto),
         toEntityFromCreate: ProductMapping.FromCreateDto,
         applyUpdate: ProductMapping.ApplyUpdate,
