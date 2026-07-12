@@ -73,18 +73,18 @@ public class Program
         //);
 
         app.MapCrud<Product, Guid, ProductDto, ProductCreateDto, ProductUpdateDto, ProductPatchDto>(routePrefix: "/api/products", tags: "Products Endpoints",
-        //validationGroupName: "Products", idSelector: p => p.Id,
-        //toReadDto: entity => app.Services.GetRequiredService<AutoMapper.IMapper>().Map<ProductDto>(entity),
-    toReadDto: ProductMapping.ToDto,
-        //toEntityFromCreate: dto => app.Services.GetRequiredService<AutoMapper.IMapper>().Map<Product>(dto),
-        toEntityFromCreate: ProductMapping.FromCreateDto,
-        applyUpdate: ProductMapping.ApplyUpdate,
-        //applyUpdate: (entity, dto) =>
-        //{
-        //    var mapper = app.Services.GetRequiredService<AutoMapper.IMapper>();
-        //    mapper.Map(dto, entity);
-        //},
-        applyPatch: ProductMapping.ApplyPatch
+            validationGroupName: "Products", idSelector: p => p.Id,
+            //toReadDto: entity => app.Services.GetRequiredService<AutoMapper.IMapper>().Map<ProductDto>(entity),
+            toReadDto: ProductMapping.ToDto,
+            //toEntityFromCreate: dto => app.Services.GetRequiredService<AutoMapper.IMapper>().Map<Product>(dto),
+            toEntityFromCreate: ProductMapping.FromCreateDto,
+            applyUpdate: ProductMapping.ApplyUpdate,
+            //applyUpdate: (entity, dto) =>
+            //{
+            //    var mapper = app.Services.GetRequiredService<AutoMapper.IMapper>();
+            //    mapper.Map(dto, entity);
+            //},
+            applyPatch: ProductMapping.ApplyPatch
         //applyPatch: (entity, dto) =>
         //{
         //    if (dto.Name is not null) entity.Name = dto.Name;
