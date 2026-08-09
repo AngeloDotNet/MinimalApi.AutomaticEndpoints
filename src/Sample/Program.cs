@@ -1,5 +1,4 @@
-
-using CrudMinimalApiSample.Application.Abstractions.Interfaces;
+using AppEngine.EFCore.DependencyInjection;
 using CrudMinimalApiSample.Application.DTOs;
 using CrudMinimalApiSample.Application.Mapping;
 using CrudMinimalApiSample.Application.Validation;
@@ -11,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CrudMinimalApiSample;
 
+//TODO: clean up
 public class Program
 {
     public static void Main(string[] args)
@@ -24,7 +24,8 @@ public class Program
             options.UseSqlServer(builder.Configuration.GetConnectionString("SqlConnection"));
         });
 
-        builder.Services.AddScoped<ICrudRepository<Product, Guid>, CrudRepository<Product, Guid>>();
+        //builder.Services.AddScoped<ICrudRepository<Product, Guid>, CrudRepository<Product, Guid>>();
+        builder.Services.AddPersistence<Product, Guid, AppDbContext>();
         builder.Services.AddValidatorsFromAssemblyContaining<ProductCreateDtoValidator>();
 
         var app = builder.Build();
@@ -72,19 +73,19 @@ public class Program
         //	applyPatch: ProductMapping.ApplyPatch
         //);
 
-        app.MapCrud<Product, Guid, ProductDto, ProductCreateDto, ProductUpdateDto, ProductPatchDto>(routePrefix: "/api/products", tags: "Products Endpoints",
+        app.MapCrud<Product, Guid, ProductDto, ProductCreateDto, ProductUpdateDto, AppDbContext>(routePrefix: "/api/products", tags: "Products Endpoints",
             validationGroupName: "Products", idSelector: p => p.Id,
             //toReadDto: entity => app.Services.GetRequiredService<AutoMapper.IMapper>().Map<ProductDto>(entity),
             toReadDto: ProductMapping.ToDto,
             //toEntityFromCreate: dto => app.Services.GetRequiredService<AutoMapper.IMapper>().Map<Product>(dto),
             toEntityFromCreate: ProductMapping.FromCreateDto,
-            applyUpdate: ProductMapping.ApplyUpdate,
-            //applyUpdate: (entity, dto) =>
-            //{
-            //    var mapper = app.Services.GetRequiredService<AutoMapper.IMapper>();
-            //    mapper.Map(dto, entity);
-            //},
-            applyPatch: ProductMapping.ApplyPatch
+            applyUpdate: ProductMapping.ApplyUpdate
+        //applyUpdate: (entity, dto) =>
+        //{
+        //    var mapper = app.Services.GetRequiredService<AutoMapper.IMapper>();
+        //    mapper.Map(dto, entity);
+        //},
+        //applyPatch: ProductMapping.ApplyPatch => method not found
         //applyPatch: (entity, dto) =>
         //{
         //    if (dto.Name is not null) entity.Name = dto.Name;
