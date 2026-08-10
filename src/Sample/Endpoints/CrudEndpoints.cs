@@ -4,16 +4,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace CrudMinimalApiSample.Endpoints;
 
-//TODO: clean up
 public static class CrudEndpoints
 {
     //public static RouteGroupBuilder MapCrud<TEntity, TKey, TReadDto, TCreateDto, TUpdateDto, TPatchDto>(this IEndpointRouteBuilder app, string routePrefix,
     //    string tags, string validationGroupName, Func<TEntity, TKey> idSelector, Func<TEntity, TReadDto> toReadDto, Func<TCreateDto, TEntity> toEntityFromCreate,
     //    Action<TEntity, TUpdateDto> applyUpdate, Action<TEntity, TPatchDto> applyPatch)
-    //    where TEntity : class
-    //    where TKey : notnull
-    //    where TCreateDto : class
-    //    where TUpdateDto : class
+    //    ...
     //    where TPatchDto : class
     public static RouteGroupBuilder MapCrud<TEntity, TKey, TReadDto, TCreateDto, TUpdateDto>(this IEndpointRouteBuilder app, string routePrefix,
     string tags, string validationGroupName, Func<TEntity, TKey> idSelector, Func<TEntity, TReadDto> toReadDto, Func<TCreateDto, TEntity> toEntityFromCreate,
@@ -28,7 +24,6 @@ public static class CrudEndpoints
             .WithTags(tags);
 
         // Get all
-        //group.MapGet("/", async (ICrudRepository<TEntity, TKey> repo, CancellationToken ct) =>
         group.MapGet("/", async (IRepository<TEntity, TKey> repo, CancellationToken ct) =>
         {
             var items = await repo.GetAllAsync(ct);
@@ -39,7 +34,6 @@ public static class CrudEndpoints
         .WithSummary($"Gets all {entityName} entities.");
 
         // Get by id
-        //group.MapGet("/{id}", async (TKey id, ICrudRepository<TEntity, TKey> repo, CancellationToken ct) =>
         group.MapGet("/{id}", async (TKey id, IRepository<TEntity, TKey> repo, CancellationToken ct) =>
         {
             var item = await repo.GetByIdAsync(id, ct);
@@ -50,7 +44,6 @@ public static class CrudEndpoints
         .WithSummary($"Gets a {entityName} entity by its ID.");
 
         // Create
-        //group.MapPost("/", async ([FromBody] TCreateDto dto, ICrudRepository<TEntity, TKey> repo, CancellationToken ct) =>
         group.MapPost("/", async ([FromBody] TCreateDto dto, IRepository<TEntity, TKey> repo, CancellationToken ct) =>
         {
             var entity = toEntityFromCreate(dto);
@@ -66,7 +59,6 @@ public static class CrudEndpoints
         .WithSummary($"Creates a new {entityName} entity.");
 
         // Update
-        //group.MapPut("/{id}", async (TKey id, [FromBody] TUpdateDto dto, ICrudRepository<TEntity, TKey> repo, CancellationToken ct) =>
         group.MapPut("/{id}", async (TKey id, [FromBody] TUpdateDto dto, IRepository<TEntity, TKey> repo, CancellationToken ct) =>
         {
             var entity = await repo.GetByIdAsync(id, ct);
@@ -77,7 +69,6 @@ public static class CrudEndpoints
             }
 
             applyUpdate(entity, dto);
-            //await repo.UpdateAsync(entity, ct);
             await repo.UpdateAsync(entity, ct);
 
             return Results.NoContent();
@@ -88,7 +79,6 @@ public static class CrudEndpoints
         .WithSummary($"Updates an existing {entityName} entity.");
 
         // Patch - Method not implemented in this example, but you can add it similarly to the Update method.
-        //group.MapPatch("/{id}", async (TKey id, [FromBody] TPatchDto dto, ICrudRepository<TEntity, TKey> repo, CancellationToken ct) =>
         //group.MapPatch("/{id}", async (TKey id, [FromBody] TPatchDto dto, IRepository<TEntity, TKey> repo, CancellationToken ct) =>
         //{
         //    var entity = await repo.GetByIdAsync(id, ct);
@@ -109,7 +99,6 @@ public static class CrudEndpoints
         //.WithSummary($"Partially updates an existing {entityName} entity.");
 
         // Delete
-        //group.MapDelete("/{id}", async (TKey id, ICrudRepository<TEntity, TKey> repo, CancellationToken ct) =>
         group.MapDelete("/{id}", async (TKey id, IRepository<TEntity, TKey> repo, CancellationToken ct) =>
         {
             //var deleted = await repo.DeleteAsync(id, ct);
