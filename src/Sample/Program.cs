@@ -10,7 +10,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CrudMinimalApiSample;
 
-//TODO: clean up
 public class Program
 {
     public static void Main(string[] args)
@@ -24,7 +23,6 @@ public class Program
             options.UseSqlServer(builder.Configuration.GetConnectionString("SqlConnection"));
         });
 
-        //builder.Services.AddScoped<ICrudRepository<Product, Guid>, CrudRepository<Product, Guid>>();
         builder.Services.AddPersistence<Product, Guid, AppDbContext>();
         builder.Services.AddValidatorsFromAssemblyContaining<ProductCreateDtoValidator>();
 
