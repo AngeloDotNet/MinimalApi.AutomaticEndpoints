@@ -1,7 +1,6 @@
 ﻿using AppEngine.EFCore.Repositories.Interfaces;
 using CrudMinimalApiSample.Application.Filters;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace CrudMinimalApiSample.Endpoints;
 
@@ -16,14 +15,13 @@ public static class CrudEndpoints
     //    where TCreateDto : class
     //    where TUpdateDto : class
     //    where TPatchDto : class
-    public static RouteGroupBuilder MapCrud<TEntity, TKey, TReadDto, TCreateDto, TUpdateDto, TDbContext>(this IEndpointRouteBuilder app, string routePrefix,
+    public static RouteGroupBuilder MapCrud<TEntity, TKey, TReadDto, TCreateDto, TUpdateDto>(this IEndpointRouteBuilder app, string routePrefix,
     string tags, string validationGroupName, Func<TEntity, TKey> idSelector, Func<TEntity, TReadDto> toReadDto, Func<TCreateDto, TEntity> toEntityFromCreate,
     Action<TEntity, TUpdateDto> applyUpdate)
     where TEntity : class
     where TKey : notnull
     where TCreateDto : class
     where TUpdateDto : class
-    where TDbContext : DbContext
     {
         var entityName = typeof(TEntity).Name;
         var group = app.MapGroup(routePrefix)
@@ -53,12 +51,11 @@ public static class CrudEndpoints
 
         // Create
         //group.MapPost("/", async ([FromBody] TCreateDto dto, ICrudRepository<TEntity, TKey> repo, CancellationToken ct) =>
-        group.MapPost("/", async ([FromBody] TCreateDto dto, IRepository<TEntity, TKey> repo, TDbContext dbContext, CancellationToken ct) =>
+        group.MapPost("/", async ([FromBody] TCreateDto dto, IRepository<TEntity, TKey> repo, CancellationToken ct) =>
         {
             var entity = toEntityFromCreate(dto);
             //var created = await repo.AddAsync(entity, ct);
             await repo.AddAsync(entity, ct);
-            await dbContext.SaveChangesAsync(ct);
 
             //return Results.Created($"{routePrefix}/{idSelector(created)}", toReadDto(created));
             return Results.Created($"{routePrefix}/{idSelector(entity)}", toReadDto(entity));
@@ -70,7 +67,7 @@ public static class CrudEndpoints
 
         // Update
         //group.MapPut("/{id}", async (TKey id, [FromBody] TUpdateDto dto, ICrudRepository<TEntity, TKey> repo, CancellationToken ct) =>
-        group.MapPut("/{id}", async (TKey id, [FromBody] TUpdateDto dto, IRepository<TEntity, TKey> repo, TDbContext dbContext, CancellationToken ct) =>
+        group.MapPut("/{id}", async (TKey id, [FromBody] TUpdateDto dto, IRepository<TEntity, TKey> repo, CancellationToken ct) =>
         {
             var entity = await repo.GetByIdAsync(id, ct);
 
@@ -81,8 +78,7 @@ public static class CrudEndpoints
 
             applyUpdate(entity, dto);
             //await repo.UpdateAsync(entity, ct);
-            repo.Update(entity);
-            await dbContext.SaveChangesAsync(ct);
+            await repo.UpdateAsync(entity, ct);
 
             return Results.NoContent();
         })
@@ -114,7 +110,7 @@ public static class CrudEndpoints
 
         // Delete
         //group.MapDelete("/{id}", async (TKey id, ICrudRepository<TEntity, TKey> repo, CancellationToken ct) =>
-        group.MapDelete("/{id}", async (TKey id, IRepository<TEntity, TKey> repo, TDbContext dbContext, CancellationToken ct) =>
+        group.MapDelete("/{id}", async (TKey id, IRepository<TEntity, TKey> repo, CancellationToken ct) =>
         {
             //var deleted = await repo.DeleteAsync(id, ct);
             var entity = await repo.GetByIdAsync(id, ct);
@@ -125,8 +121,7 @@ public static class CrudEndpoints
             }
 
             //var deleted = await repo.Delete(id, ct);
-            repo.Delete(entity);
-            await dbContext.SaveChangesAsync(ct);
+            await repo.DeleteAsync(entity, ct);
             //return deleted ? Results.NoContent() : Results.NotFound();
             return Results.NoContent();
         })
