@@ -3,7 +3,6 @@ using CrudMinimalApiSample.Domain.Entities;
 
 namespace CrudMinimalApiSample.Application.Mapping;
 
-//TODO: clean up
 public static class ProductMapping
 {
     public static ProductDto ToDto(Product entity)
